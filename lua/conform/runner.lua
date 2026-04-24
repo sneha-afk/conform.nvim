@@ -196,7 +196,7 @@ M.apply_format = function(
   end
   local bufname = vim.api.nvim_buf_get_name(bufnr)
   log.trace("Applying formatting to %s", bufname)
-  -- The vim.diff algorithm doesn't handle changes in newline-at-end-of-file well. The unified
+  -- The vim.text.diff algorithm doesn't handle changes in newline-at-end-of-file well. The unified
   -- result_type has some text to indicate that the eol changed, but the indices result_type has no
   -- such indication. To work around this, we just add a trailing newline to the end of both the old
   -- and the new text.
@@ -216,7 +216,7 @@ M.apply_format = function(
 
   log.trace("Comparing lines %s and %s", original_lines, new_lines)
   ---@diagnostic disable-next-line: missing-fields
-  local indices = vim.diff(original_text, new_text, {
+  local indices = vim.text.diff(original_text, new_text, {
     result_type = "indices",
     algorithm = "histogram",
   })
